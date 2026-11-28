@@ -3,7 +3,7 @@ from uuid import UUID
 
 from apps.accounts.domain.entities import NewUser, UserAccount
 from apps.accounts.domain.errors import UsernameTakenError, WeakPasswordError
-from apps.accounts.domain.repositories import PasswordPolicy, RoleRepository, UserRepository
+from HM.backend.apps.accounts.domain.ports import PasswordPolicy, RoleRepository, UserRepository
 from core.kernel.errors import NotFoundError, ValidationFailed
 from core.kernel.ports import UnitOfWork
 

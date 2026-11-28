@@ -1,4 +1,7 @@
-"""Droits par rôle : chaque vue déclare quelle permission exige chaque action.
+"""
+core/interface/permissions.py
+verification des droits d'accès aux vues DRF, selon la convention `permission_map` de chaque vue.
+Droits par rôle : chaque vue déclare quelle permission exige chaque action.
 
     permission_map = {"list": "patients.view_patient", "create": "patients.add_patient"}
 

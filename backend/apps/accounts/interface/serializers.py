@@ -1,3 +1,16 @@
+"""accounts/api/serializers.py
+    Ce fichier contient les serializers pour l'API des comptes utilisateurs.
+
+    un serializer est responsable de la conversion des données entre les objets Python et les formats JSON pour les requêtes et réponses HTTP.
+    Les serilizers sont des classes qui définissent la structure des données attendues et renvoyées par l'API, ainsi que les règles de validation pour ces données.
+    Il inclut des serializers pour :
+        le résumé de l'utilisateur connecté,
+        la connexion (login),
+        la réponse de connexion (login response) et
+        la déconnexion (logout).
+"""
+
+
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer

@@ -1,4 +1,7 @@
-"""Définition déclarative des rôles et de leurs permissions (données pures, sans Django).
+"""
+apps.accounts.domain.roles
+
+Définition déclarative des rôles et de leurs permissions (données pures, sans Django).
 
 Ajouter un module = ajouter ses permissions ici, puis relancer `seed_roles`.
 Les clés "app.modele" désignent les permissions Django `view_/add_/change_/delete_<modele>`.

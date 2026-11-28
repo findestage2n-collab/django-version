@@ -1,4 +1,11 @@
-"""Erreurs métier. Levées par le domaine et les cas d'usage, traduites en HTTP par l'interface."""
+"""
+    core/kernel/errors.py
+    Exceptions génériques pour le domaine et les cas d'usage.
+
+    Erreurs métier. Levées par le domaine et les cas d'usage, traduites en HTTP par l'interface.
+    Les types d'erreurs communs à tous les modules	
+    comme exemple : « donnée invalide », « introuvable », « conflit »
+"""
 
 
 class DomainError(Exception):

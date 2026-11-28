@@ -1,3 +1,6 @@
+"""
+"""
+
 from core.kernel.errors import ConflictError, ValidationFailed
 
 

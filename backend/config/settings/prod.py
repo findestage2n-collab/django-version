@@ -1,4 +1,4 @@
-"""Production : HTTPS, cookies sécurisés, base relationnelle configurable. Fonctionne HORS LIGNE (LAN)."""
+"""Production : HTTPS, cookies sécurisés, base relationnelle configurable."""
 
 from django.core.exceptions import ImproperlyConfigured
 

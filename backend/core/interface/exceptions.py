@@ -1,4 +1,8 @@
-"""Traduction des erreurs en réponse HTTP, au format unique :
+"""
+core/kernel/errors.py
+Exceptions génériques pour le domaine et les cas d'usage.
+
+Traduction des erreurs en réponse HTTP, au format unique :
 {"error": {"code": "...", "message": "...", "details": {...}}, "request_id": "..."}
 """
 

@@ -1,3 +1,9 @@
+"""
+    accounts/domain/errors.py
+    Exceptions spécifiques à l'application `accounts`.
+
+"""
+
 from core.kernel.errors import ConflictError, ValidationFailed
 
 

@@ -1,3 +1,24 @@
+""" accounts/infrastructure/ports.py
+
+    
+    Ce fichier contient les implémentations concrètes(lire, écrire) des regles etablis dans account/domain/ports.py pour la gestion des comptes utilisateurs et des rôles,
+    en utilisant Django ORM pour interagir avec la base de données.
+
+    Il fournit des classes pour gérer les utilisateurs, les rôles et la politique de mot de passe, 
+    en encapsulant la logique de persistance et de récupération des données liées aux comptes.
+
+    il est chargé de la gestion des utilisateurs, des rôles et de la politique de mot de passe, 
+    en utilisant les modèles Django pour interagir avec la base de données.
+
+    Il fournit des méthodes pour :
+        vérifier l'existence d'un nom d'utilisateur, 
+        ajouter un nouvel utilisateur, 
+        récupérer un utilisateur actif par son identifiant public, 
+        obtenir les noms de rôles existants et 
+        valider les mots de passe selon la politique définie dans les paramètres Django.
+
+"""
+
 from collections.abc import Iterable
 from uuid import UUID
 

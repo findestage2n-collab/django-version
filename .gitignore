@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv*/
 venv/
 .env
 .env.*
@@ -26,5 +27,3 @@ mobile/**/.dart_tool/
 backend/.cache/
 backend/sent_emails/
 offline-bundle/
-
-.venv*/
