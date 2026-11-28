@@ -323,10 +323,12 @@ avec tests). Les autres sont des squelettes conformes à la structure standard :
 doit être validé dans les spécifications avant de coder.
 
 Travailler en équipe avec Git/GitHub
+
 🔵 Étape 1 : Cloner le repo (une seule fois)
 
 git clone https://github.com/<USER>/<REPO>.git
 cd <REPO>
+
 
 🔵 Étape 2 : Créer ta propre branche AVANT de coder
 
