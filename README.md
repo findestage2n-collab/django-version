@@ -321,3 +321,86 @@ autre.
 Trois modules sont **implémentés comme modèles de référence** (`accounts`, `audit`, `patients`,
 avec tests). Les autres sont des squelettes conformes à la structure standard : leur périmètre
 doit être validé dans les spécifications avant de coder.
+
+Travailler en équipe avec Git/GitHub
+🔵 Étape 1 : Cloner le repo (une seule fois)
+
+git clone https://github.com/<USER>/<REPO>.git
+cd <REPO>
+
+🔵 Étape 2 : Créer ta propre branche AVANT de coder
+
+Ne travaille JAMAIS directement sur la branche main. Crée une branche par fonctionnalité :
+
+# 1. Met à jour ta version de main
+git checkout main
+git pull origin main
+
+# 2. Crée ta branche (nom = ce que tu fais)
+git checkout -b feature/login-etudiant
+
+Convention de nommage des branches :
+
+    feature/<nom> → nouvelle fonctionnalité (ex: feature/ajout-etudiant)
+    fix/<nom> → correction de bug (ex: fix/bug-login)
+    docs/<nom> → documentation (ex: docs/readme)
+
+🔵 Étape 3 : Code, puis enregistre (commit)
+
+# Voir ce que tu as modifié
+git status
+
+# Ajouter tes fichiers
+git add .
+
+# Faire un commit avec un message clair
+git commit -m "feat: ajout du formulaire d'inscription étudiant"
+
+Étape 4 : Envoyer ta branche sur GitHub (push)
+
+git push origin feature/login-etudiant
+
+🔵 Étape 5 : Créer une Pull Request (PR)
+
+    Va sur GitHub → ton repo
+    Clique sur "Compare & pull request"
+    Décris ce que tu as fait
+    Demande une review à un camarade
+    Une fois approuvée → Merge
+
+🔵 Étape 6 : Récupérer le travail des autres
+
+Régulièrement, met à jour ta branche locale :
+
+git checkout main
+git pull origin main
+
+# Pour remettre les nouveautés dans ta branche en cours :
+git checkout feature/ma-branche
+git merge main
+📋 Récapitulatif visuel
+
+main ────●────●────●────●────●─────────●──── (branche principale, intouchable)
+          \         \         \         /
+           \         \         \       / merge (Pull Request)
+            ●─────●   ●────●    ●──●──●
+        feature/A    feature/B   feature/C
+        (camarade 1) (camarade 2) (toi)
+
+8. Convention de commits
+
+Utilise un préfixe en début de message :
+Préfixe 	Quand l'utiliser
+feat: 	Nouvelle fonctionnalité
+fix: 	Correction de bug
+docs: 	Documentation (README, commentaires)
+style: 	Mise en forme (indentation, espaces…)
+refactor: 	Réorganisation du code sans nouveau comportement
+test: 	Ajout/modification de tests
+chore: 	Tâches diverses (config, dépendances…)
+
+Exemples :
+
+    feat: ajout de la page liste des étudiants
+    fix: correction du calcul de moyenne par UE
+    docs: mise à jour du README
