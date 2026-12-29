@@ -5,6 +5,23 @@ from datetime import UTC, date, datetime
 
 from apps.patients.domain.entities import Patient
 
+from typing import Any
+
+class InMemoryResultSet:
+    """
+    implementation du contrat ResultSet en memoire
+    """
+    def __init__(self, rows: list[Patient]) -> None:
+        self._rows = rows
+
+    def count(self) -> int:
+        return len(self._rows)
+    
+    def __len__(self):
+        return len(self._rows)
+
+    def __getitem__(self, index: Any) -> Any:
+        return self._rows[index]
 
 class InMemoryPatients:
     def __init__(self):

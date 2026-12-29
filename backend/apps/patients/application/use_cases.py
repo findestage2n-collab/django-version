@@ -11,9 +11,9 @@ from typing import Any
 from uuid import UUID
 
 from apps.patients.domain.entities import Patient, Sexe, format_numero_dossier
-from apps.patients.domain.errors import DuplicatePatientError
+from apps.patients.domain.errors import DuplicatePatientError, PatientNotFoundError
 from apps.patients.domain.events import PatientRegistered
-from apps.patients.domain.repositories import DossierSequence, PatientRepository, PatientSearch
+from apps.patients.domain.ports import DossierSequence, PatientRepository, PatientSearch
 from core.kernel.errors import NotFoundError
 from core.kernel.ports import Actor, AuditTrail, Clock, EventPublisher, ResultSet, UnitOfWork
 
@@ -76,7 +76,8 @@ class UpdatePatient:
         with self._uow.atomic():
             patient = self._patients.get(public_id)
             if patient is None:
-                raise NotFoundError()
+                raise PatientNotFoundError()
+                
             changed = patient.update(changes, today=self._clock.today())
             self._patients.save(patient)
             self._audit.record(
@@ -102,7 +103,7 @@ class ArchivePatient:
         with self._uow.atomic():
             patient = self._patients.get(public_id)
             if patient is None:
-                raise NotFoundError()
+                raise PatientNotFoundError()
             patient.archive(now=self._clock.now())
             self._patients.save(patient)
             self._audit.record(

@@ -6,7 +6,7 @@ from django.db import transaction
 from django.db.models import Q
 
 from apps.patients.domain.entities import WRITABLE_FIELDS, Patient, Sexe
-from apps.patients.domain.repositories import SORTABLE_FIELDS, PatientSearch
+from apps.patients.domain.ports import SORTABLE_FIELDS, PatientSearch
 from core.infrastructure.orm import MappedQuerySet
 
 from .models import NumeroDossierSequence
@@ -17,12 +17,12 @@ def to_entity(row: PatientRow) -> Patient:
     values = {name: getattr(row, name) for name in WRITABLE_FIELDS}
     values["sexe"] = Sexe(row.sexe)
     return Patient(
-        public_id=row.public_id,
-        numero_dossier=row.numero_dossier,
-        created_by=row.created_by_public_id,
-        created_at=row.created_at,
-        updated_at=row.updated_at,
-        deleted_at=row.deleted_at,
+        public_id      =row.public_id,
+        numero_dossier =NumeroDossier.parse(row.numero_dossier),
+        created_by     =row.created_by_public_id,
+        created_at     =row.created_at,
+        updated_at     =row.updated_at,
+        deleted_at     =row.deleted_at,
         **values,
     )
 
@@ -36,9 +36,9 @@ def _values(patient: Patient) -> dict:
 class DjangoPatientRepository:
     def add(self, patient: Patient) -> Patient:
         row = PatientRow.objects.create(
-            public_id=patient.public_id,
-            numero_dossier=patient.numero_dossier,
-            created_by_public_id=patient.created_by,
+            public_id            =patient.public_id,
+            numero_dossier       =str(patient.numero_dossier),
+            created_by_public_id =patient.created_by,
             **_values(patient),
         )
         return to_entity(row)

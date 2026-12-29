@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from apps.patients.composition import build_get_patient_summary, build_patient_use_cases
-from apps.patients.domain.repositories import PatientSearch
+from apps.patients.domain.ports import PatientSearch
 from apps.patients.infrastructure.models import Patient as PatientRow
 from apps.patients.infrastructure.repositories import DjangoDossierSequence
 from apps.patients.public import PatientRegistered, get_patient_summary, patient_exists

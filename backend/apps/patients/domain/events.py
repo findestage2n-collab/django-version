@@ -1,3 +1,8 @@
+""" 
+apps/patients/domain/events.py
+
+ce fichier annonce les faits produits par le domaine du module patients """
+
 from dataclasses import dataclass
 from uuid import UUID
 

@@ -9,7 +9,7 @@ from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from apps.patients.composition import build_patient_use_cases
-from apps.patients.domain.repositories import PatientSearch
+from apps.patients.domain.ports import PatientSearch
 from core.interface.actors import actor_from_request
 from core.interface.pagination import DefaultPagination
 from core.interface.permissions import HasActionPermission

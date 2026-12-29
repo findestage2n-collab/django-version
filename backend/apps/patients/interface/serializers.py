@@ -5,7 +5,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.patients.domain.entities import MAX_LENGTHS, Sexe
-from apps.patients.domain.repositories import SORTABLE_FIELDS
+from apps.patients.domain.ports import SORTABLE_FIELDS
 
 
 class PatientListSerializer(serializers.Serializer):
